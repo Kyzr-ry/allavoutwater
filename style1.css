@@ -1,0 +1,297 @@
+:root {
+    --primary: #0077b6;
+    --secondary: #00b4d8;
+    --light: #caf0f8;
+    --dark: #023e8a;
+    --white: #ffffff;
+}
+
+/* GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #f4f9ff, #e0f7ff);
+    scroll-behavior: smooth;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    #waterCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+}
+/* HERO TITLE */
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #caf0f8;
+
+    text-shadow: 
+        0 0 10px rgba(0,180,216,0.7),
+        0 0 20px rgba(0,180,216,0.5);
+
+    animation: fadeUp 1.5s ease;
+}
+
+/* SUBTITLE */
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+/* GRADIENT GERAK */
+@keyframes waterFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* MUNCUL HALUS */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.hero h1:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.hero h1::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine {
+    to {
+        left: 150%;
+    }
+}
+.hero h1 {
+    position: relative;
+    overflow: hidden;
+}
+
+.card {
+    transition: all 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+button, .cycle-step {
+    transition: 0.3s;
+}
+
+button:hover, .cycle-step:hover {
+    transform: scale(1.1);
+}
+
+/* WATER GLOW EFFECT */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: glow 6s infinite alternate;
+}
+
+@keyframes glow {
+    from { transform: scale(1); }
+    to { transform: scale(1.3); }
+}
+
+
+
+/* BUBBLES */
+.bubbles span {
+    position: absolute;
+    bottom: -120px;
+    width: 15px;
+    height: 15px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: bubble 12s infinite ease-in;
+}
+
+.bubbles span:nth-child(odd) {
+    width: 25px;
+    height: 25px;
+}
+
+@keyframes bubble {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-1000px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* CONTENT */
+.content {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.dark {
+    background: var(--dark);
+    color: white;
+}
+
+/* GLASS CARD (lebih “air feel”) */
+.card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    width: 260px;
+    border-radius: 15px;
+    transition: 0.4s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 60px;
+    background: linear-gradient(to right, #caf0f8, #ade8f4);
+}
+
+/* CYCLE */
+.cycle {
+    padding: 60px;
+    text-align: center;
+}
+
+.cycle-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.cycle-step {
+    background: #90e0ef;
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cycle-step:hover {
+    transform: scale(1.1);
+    background: var(--secondary);
+    color: white;
+}
+
+.cycle-step.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* INFO BOX */
+.cycle-info {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 10px;
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* PARALLAX */
+.parallax {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--primary);
+    color: white;
+}
+
+/* SCROLL ANIMATION */
+.scroll {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s ease;
+}
+
+.scroll.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .cycle-info {
+        width: 90%;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    .stats {
+        flex-direction: column;
+        align-items: center;
+    }
+}
